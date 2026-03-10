@@ -1,3 +1,5 @@
+from pyexpat import model
+
 import torch
 import torch.nn as nn
 import timm
@@ -8,6 +10,7 @@ import numpy as np
 import config
 from dataset import get_dataloaders
 
+print("Using device:", config.DEVICE)
 
 def train():
 
@@ -20,6 +23,7 @@ def train():
         num_classes=config.NUM_CLASSES,
         drop_rate=0.3
     )
+            
     model.to(config.DEVICE)
 
     # -------------------- CLASS WEIGHTS --------------------
@@ -40,8 +44,7 @@ def train():
     )
 
     # -------------------- OPTIMIZER --------------------
-    optimizer = torch.optim.Adam(model.parameters(), lr=config.LR)
-
+    optimizer = torch.optim.Adam(filter(lambda p: p.requires_grad, model.parameters()), lr=config.LR)
     # -------------------- LR SCHEDULER --------------------
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer,

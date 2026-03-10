@@ -8,8 +8,7 @@ BATCH_SIZE = 6
 IMAGE_SIZE = 300
 
 EPOCHS = 40
-LR = 1e-4
-
+LR = 5e-5
 NUM_CLASSES = 5
 MODEL_NAME = "efficientnet_b3"
 
